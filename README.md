@@ -1,32 +1,31 @@
 # Тимур — портфолио разработчика
 
-Отдельный статический сайт на React, TypeScript, Vite и Framer Motion. Кейсы открываются по ссылкам вида `#case-phonebooks`. Навигация использует якоря, поэтому на GitHub Pages не нужны правила переадресации.
+[Открыть портфолио](https://bikmako.github.io/timur-portfolio/)
 
-## Запуск
+Исходники на React, TypeScript, Vite и Framer Motion находятся в `source/`. Готовая статическая сборка публикуется из корня ветки `main` через GitHub Pages.
+
+## Разработка
 
 Нужен Node.js 22.12+ или совместимая более новая версия.
 
 ```sh
+cd source
 npm ci
 npm run dev
-npm run build
-npm run preview
 ```
 
-Команда сборки формирует `dist/`, включая предварительно отрисованный HTML и локальные ресурсы. Для статического хостинга можно задать `SITE_URL` с адресом публикации. Он используется для canonical, og:url и абсолютного URL изображения Open Graph.
+Кейсы и контакты редактируются в `source/src/projects.ts`, стили — в `source/src/styles.css`.
 
-## GitHub Pages
+## Обновление сайта
 
-1. Создайте отдельный публичный репозиторий и загрузите файлы проекта в ветку `main`. Папку `node_modules/` и сборку `dist/` загружать не требуется.
-2. В **Settings → Pages → Build and deployment → Source** выберите **GitHub Actions**.
-3. Запустите **Deploy portfolio to GitHub Pages** на вкладке **Actions** или отправьте коммит в `main`. Workflow сам подставит адрес сайта при сборке.
+Из корня репозитория выполните:
 
-## Как обновить содержимое
+```sh
+npm --prefix source ci
+SITE_URL=https://bikmako.github.io/timur-portfolio/ npm --prefix source run build
+cp -R source/dist/. .
+```
 
-- `src/projects.ts` — карточки, кейсы, контакты и ссылки.
-- `src/App.tsx` — услуги, этапы и главная страница.
-- `src/styles.css` — типографика, композиция и адаптивные состояния.
-- `public/media/` — изображения кейсов и обложка Open Graph.
-- `index.html` — метаданные страницы.
+Отправьте изменения в ветку `main`, включая обновлённый `index.html` и файлы из `assets/` и `media/`. GitHub Pages пересоберёт сайт автоматически. Старые файлы в `assets/`, на которые больше не ссылается сборка, можно удалить.
 
-Скриншот PhoneBooks снят в чистом профиле браузера на [публичной версии](https://bikmako.github.io/phonebooks/). Скриншот «Профи Драйв» показывает [опубликованное демо](https://bikmako.github.io/profi-drive-demo/) со встроенными демонстрационными данными. Для GenGuard и DevSolSearch используются подписанные иллюстрации по описанию сценариев. Для «Аш Драйв» используется обложка.
+Скриншоты сделаны в [PhoneBooks](https://bikmako.github.io/phonebooks/) и опубликованном демо [«Профи Драйв»](https://bikmako.github.io/profi-drive-demo/). Остальные превью подписаны как иллюстрации или обложки.
